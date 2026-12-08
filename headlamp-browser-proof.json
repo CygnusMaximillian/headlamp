@@ -1,0 +1,155 @@
+{
+  "browser": "Chromium via Playwright",
+  "kubernetes": "v1.37.0 on local kind",
+  "namespace": "headlamp-pr-proof",
+  "frontendCommits": {
+    "baseline": "f90d98f21",
+    "pdbFix": "5d142f0a6",
+    "cronFix": "75ddcf84b"
+  },
+  "pdbStaleInput": "A browser interceptor replayed the same older-generation status in both builds. Fresh checks passed through to Kubernetes.",
+  "pdbChecks": [
+    {
+      "build": "baseline",
+      "pageType": "details",
+      "phase": "stale",
+      "rowText": "Name report-workers Namespace headlamp-pr-proof Creation 12/9/2026, 12:06:35 AM GMT+5:30 Max Unavailable Min Available 1 Selector app: report-worker Status Allowed disruptions:3 Current:4 Desired:1 Total:4",
+      "served": {
+        "generation": 2,
+        "observedGeneration": 1,
+        "disruptionsAllowed": 3,
+        "currentHealthy": 4,
+        "desiredHealthy": 1,
+        "expectedPods": 4
+      }
+    },
+    {
+      "build": "pdbFix",
+      "pageType": "details",
+      "phase": "stale",
+      "rowText": "Name report-workers Namespace headlamp-pr-proof Creation 12/9/2026, 12:06:35 AM GMT+5:30 Max Unavailable Min Available 1 Selector app: report-worker Status Pending",
+      "served": {
+        "generation": 2,
+        "observedGeneration": 1,
+        "disruptionsAllowed": 3,
+        "currentHealthy": 4,
+        "desiredHealthy": 1,
+        "expectedPods": 4
+      }
+    },
+    {
+      "build": "pdbFix",
+      "pageType": "details",
+      "phase": "fresh",
+      "rowText": "Name report-workers Namespace headlamp-pr-proof Creation 12/9/2026, 12:06:35 AM GMT+5:30 Max Unavailable Min Available 1 Selector app: report-worker Status Allowed disruptions:0 Current:0 Desired:1 Total:0"
+    },
+    {
+      "build": "baseline",
+      "pageType": "list",
+      "phase": "stale",
+      "rowText": "report-workers headlamp-pr-proof 1 N/A 3 5m18s",
+      "served": {
+        "generation": 2,
+        "observedGeneration": 1,
+        "disruptionsAllowed": 3,
+        "currentHealthy": 4,
+        "desiredHealthy": 1,
+        "expectedPods": 4
+      }
+    },
+    {
+      "build": "pdbFix",
+      "pageType": "list",
+      "phase": "stale",
+      "rowText": "report-workers headlamp-pr-proof 1 N/A Pending 5m20s",
+      "served": {
+        "generation": 2,
+        "observedGeneration": 1,
+        "disruptionsAllowed": 3,
+        "currentHealthy": 4,
+        "desiredHealthy": 1,
+        "expectedPods": 4
+      }
+    },
+    {
+      "build": "pdbFix",
+      "pageType": "list",
+      "phase": "fresh",
+      "rowText": "report-workers headlamp-pr-proof 1 N/A 0 5m21s"
+    }
+  ],
+  "cronJobChecks": [
+    {
+      "build": "baseline",
+      "mode": "duplicate",
+      "noticeText": "Failed to spawn Job proof-existing. Unprocessable Entity - Job.batch \"proof-existing\" is invalid: \u2022 spec.selector: Required value \u2022 spec.template.metadata.labels: Invalid value: null: `selector` does not match template `labels` \u2022 spec.selector: Invalid value: null: field is immutable",
+      "trace": [
+        {
+          "method": "POST",
+          "status": 409,
+          "path": "/apis/batch/v1/namespaces/headlamp-pr-proof/jobs"
+        },
+        {
+          "method": "PUT",
+          "status": 422,
+          "path": "/apis/batch/v1/namespaces/headlamp-pr-proof/jobs/proof-existing"
+        }
+      ]
+    },
+    {
+      "build": "cronFix",
+      "mode": "duplicate",
+      "noticeText": "Failed to spawn Job proof-existing. Conflict - jobs.batch \"proof-existing\" already exists",
+      "trace": [
+        {
+          "method": "POST",
+          "status": 409,
+          "path": "/apis/batch/v1/namespaces/headlamp-pr-proof/jobs"
+        }
+      ]
+    },
+    {
+      "build": "cronFix",
+      "mode": "create",
+      "noticeText": "Job proof-new-job spawned",
+      "trace": [
+        {
+          "method": "POST",
+          "status": 201,
+          "path": "/apis/batch/v1/namespaces/headlamp-pr-proof/jobs"
+        }
+      ]
+    }
+  ],
+  "liveObjects": [
+    {
+      "kind": "PodDisruptionBudget",
+      "name": "report-workers",
+      "generation": 1,
+      "observedGeneration": 1,
+      "disruptionsAllowed": 0
+    },
+    {
+      "kind": "Job",
+      "name": "proof-existing",
+      "suspend": true,
+      "owner": [
+        {
+          "kind": "CronJob",
+          "name": "nightly-report"
+        }
+      ]
+    },
+    {
+      "kind": "Job",
+      "name": "proof-new-job",
+      "suspend": true,
+      "owner": [
+        {
+          "kind": "CronJob",
+          "name": "nightly-report"
+        }
+      ]
+    }
+  ]
+}
