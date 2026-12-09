@@ -1,0 +1,119 @@
+{
+  "browser": "Chromium via Playwright",
+  "kubernetes": "v1.37.0 on local kind",
+  "namespace": "headlamp-ownership-proof",
+  "frontendCommits": {
+    "baseline": "70979f63996ecf3ed4af6e155ec4e12e5c421616",
+    "cronJob": "70d1ab00d74f565ddf6db654fb326156f0496592",
+    "services": "501a5c3042b36d9b9d6a2c184804b652babf9a11"
+  },
+  "serviceFixture": "The local cluster is IPv4-only. Playwright added an IPv6 address to one real Service list response. The single-stack control was unchanged.",
+  "liveKubernetesObjects": [
+    {
+      "kind": "CronJob",
+      "name": "nightly-report",
+      "uid": "a9b2a5cc-c22d-4b89-97e2-87e807511bb2",
+      "owners": [],
+      "clusterIPs": null
+    },
+    {
+      "kind": "Job",
+      "name": "before-recreate",
+      "uid": "c1ed2847-d42e-4d75-887a-439f017c3fee",
+      "owners": [
+        {
+          "kind": "CronJob",
+          "name": "nightly-report",
+          "uid": "47a1e96a-c1ae-4048-9d96-f39b6e611415"
+        }
+      ],
+      "clusterIPs": null
+    },
+    {
+      "kind": "Job",
+      "name": "after-recreate",
+      "uid": "a24a6428-3a43-48bb-84d8-3d34a0b4ebf0",
+      "owners": [
+        {
+          "kind": "CronJob",
+          "name": "nightly-report",
+          "uid": "a9b2a5cc-c22d-4b89-97e2-87e807511bb2"
+        }
+      ],
+      "clusterIPs": null
+    },
+    {
+      "kind": "Service",
+      "name": "dual-stack-preview",
+      "uid": "6415ce7e-4e50-4d53-9d30-b38488af7381",
+      "owners": [],
+      "clusterIPs": [
+        "10.96.38.18"
+      ]
+    },
+    {
+      "kind": "Service",
+      "name": "single-stack-check",
+      "uid": "7884bcde-de77-4841-8a13-04af1e844187",
+      "owners": [],
+      "clusterIPs": [
+        "10.96.241.239"
+      ]
+    }
+  ],
+  "cronJobChecks": [
+    {
+      "area": "cronjob",
+      "phase": "before",
+      "jobsFromKubernetes": [
+        "after-recreate",
+        "before-recreate"
+      ],
+      "displayedJobs": [
+        "before-recreate",
+        "after-recreate"
+      ]
+    },
+    {
+      "area": "cronjob",
+      "phase": "after",
+      "jobsFromKubernetes": [
+        "after-recreate",
+        "before-recreate"
+      ],
+      "displayedJobs": [
+        "after-recreate"
+      ]
+    }
+  ],
+  "serviceChecks": [
+    {
+      "area": "services",
+      "phase": "before",
+      "replay": {
+        "clusterIP": "10.96.38.18",
+        "clusterIPs": [
+          "10.96.38.18",
+          "fd00:96::20"
+        ]
+      },
+      "displayedClusterIP": "10.96.38.18",
+      "singleStackIP": "10.96.241.239"
+    },
+    {
+      "area": "services",
+      "phase": "after",
+      "replay": {
+        "clusterIP": "10.96.38.18",
+        "clusterIPs": [
+          "10.96.38.18",
+          "fd00:96::20"
+        ]
+      },
+      "displayedClusterIP": "10.96.38.18, fd00:96::20",
+      "singleStackIP": "10.96.241.239"
+    }
+  ],
+  "publishedCronJobCommit": "f7abbdc205b6baba1e9c0d860de19f81c3953184",
+  "cronJobCommitNote": "The published commit moves only the regression test to a separate file. The CronJob component is byte-identical to the captured build."
+}
