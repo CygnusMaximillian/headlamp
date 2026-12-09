@@ -1,0 +1,70 @@
+{
+  "baselineCommit": "70979f63996ecf3ed4af6e155ec4e12e5c421616",
+  "fixCommit": "73fab88a729facb45394ec16c5766dabf06da624",
+  "browser": "Playwright Chromium",
+  "scope": "The patched frontend combined the four independent commits for browser verification.",
+  "assertions": [
+    {
+      "area": "http",
+      "phase": "before",
+      "source": "replayed Gateway API v1",
+      "present": [],
+      "replayedApiPaths": [
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/httproutes/http-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1beta1/namespaces/default/httproutes/http-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/httproutes/http-lab"
+      ]
+    },
+    {
+      "area": "http",
+      "phase": "after",
+      "source": "replayed Gateway API v1",
+      "present": [
+        "Parent Status",
+        "Accepted=True",
+        "ResolvedRefs=False",
+        "BackendNotFound"
+      ],
+      "replayedApiPaths": [
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/httproutes/http-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1beta1/namespaces/default/httproutes/http-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/httproutes/http-lab"
+      ]
+    },
+    {
+      "area": "grpc",
+      "phase": "before",
+      "source": "replayed Gateway API v1",
+      "present": [],
+      "replayedApiPaths": [
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/grpcroutes/grpc-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1alpha2/namespaces/default/grpcroutes/grpc-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/grpcroutes/grpc-lab"
+      ]
+    },
+    {
+      "area": "grpc",
+      "phase": "after",
+      "source": "replayed Gateway API v1",
+      "present": [
+        "Parent Status",
+        "Accepted=True",
+        "ResolvedRefs=False",
+        "BackendNotFound"
+      ],
+      "replayedApiPaths": [
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/grpcroutes/grpc-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1alpha2/namespaces/default/grpcroutes/grpc-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/grpcroutes/grpc-lab"
+      ]
+    }
+  ],
+  "local": {
+    "vitest": 33,
+    "storyshots": 10,
+    "typescript": "pass",
+    "ciEslint": "pass",
+    "prettier": "pass",
+    "translationKeys": "pass"
+  }
+}

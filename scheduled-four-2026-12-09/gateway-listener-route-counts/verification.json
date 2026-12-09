@@ -1,0 +1,40 @@
+{
+  "baselineCommit": "70979f63996ecf3ed4af6e155ec4e12e5c421616",
+  "fixCommit": "15fef488576bced3e102b03b0caec9092e5a5238",
+  "browser": "Playwright Chromium",
+  "scope": "The patched frontend combined the four independent commits for browser verification.",
+  "assertions": [
+    {
+      "area": "listener",
+      "phase": "before",
+      "source": "replayed Gateway API v1",
+      "counts": [],
+      "replayedApiPaths": [
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/gateways/edge-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1beta1/namespaces/default/gateways/edge-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/gateways/edge-lab"
+      ]
+    },
+    {
+      "area": "listener",
+      "phase": "after",
+      "source": "replayed Gateway API v1",
+      "counts": [
+        "3",
+        "0"
+      ],
+      "replayedApiPaths": [
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/gateways/edge-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1beta1/namespaces/default/gateways/edge-lab",
+        "/clusters/kind-chaos-lab/apis/gateway.networking.k8s.io/v1/namespaces/default/gateways/edge-lab"
+      ]
+    }
+  ],
+  "local": {
+    "vitest": 3,
+    "typescript": "pass",
+    "ciEslint": "pass",
+    "prettier": "pass",
+    "translationKeys": "pass"
+  }
+}

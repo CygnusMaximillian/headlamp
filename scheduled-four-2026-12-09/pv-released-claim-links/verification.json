@@ -1,0 +1,35 @@
+{
+  "baselineCommit": "70979f63996ecf3ed4af6e155ec4e12e5c421616",
+  "fixCommit": "d8581a40e46e2a53f39da5939fec01a88bbb6ee9",
+  "browser": "Playwright Chromium",
+  "scope": "The patched frontend combined the four independent commits for browser verification.",
+  "assertions": [
+    {
+      "area": "pv",
+      "phase": "before",
+      "source": "live Kubernetes v1.37.0",
+      "claimHref": "/c/kind-chaos-lab/storage/persistentvolumeclaims/headlamp-batch-proof/report-data",
+      "listClaimIsLink": true
+    },
+    {
+      "area": "pv",
+      "phase": "after",
+      "source": "live Kubernetes v1.37.0",
+      "claimHref": null,
+      "listClaimIsLink": false
+    }
+  ],
+  "local": {
+    "vitest": 8,
+    "typescript": "pass",
+    "ciEslint": "pass",
+    "prettier": "pass",
+    "translationKeys": "pass"
+  },
+  "api": {
+    "phase": "Released",
+    "reference": "headlamp-batch-proof/report-data",
+    "claimUIDsDiffer": true,
+    "replacementClaimPhase": "Pending"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "baselineCommit": "70979f63996ecf3ed4af6e155ec4e12e5c421616",
+  "fixCommit": "b79c56642d63a1d65b5c8959e833c24f74504063",
+  "browser": "Playwright Chromium",
+  "scope": "The patched frontend combined the four independent commits for browser verification.",
+  "assertions": [
+    {
+      "area": "daemonset",
+      "phase": "before",
+      "source": "live Kubernetes v1.37.0"
+    },
+    {
+      "area": "daemonset",
+      "phase": "after",
+      "source": "live Kubernetes v1.37.0",
+      "maxUnavailable": "0",
+      "maxSurge": "25%"
+    }
+  ],
+  "local": {
+    "vitest": 47,
+    "storyshots": 2,
+    "typescript": "pass",
+    "ciEslint": "pass",
+    "prettier": "pass",
+    "translationKeys": "pass"
+  },
+  "api": {
+    "name": "log-forwarder",
+    "namespace": "headlamp-batch-proof",
+    "updateStrategy": {
+      "rollingUpdate": {
+        "maxSurge": "25%",
+        "maxUnavailable": 0
+      },
+      "type": "RollingUpdate"
+    }
+  }
+}
